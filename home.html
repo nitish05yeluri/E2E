@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Home</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: linear-gradient(to right, #f4f4f9, #e9effc);
+      color: #333;
+      line-height: 1.6;
+    }
+    a {
+      text-decoration: none;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #1e0335, #170028);
+      color: white;
+      padding: 1.5rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: relative;
+      display: flex;
+      justify-content: space-between; /* Separate back arrow and home icon */
+      align-items: center; /* Center the header text */
+    }
+
+    /* Back Arrow */
+    .back-arrow {
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Home Icon */
+    .home-icon {
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .container {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* System Overview Section */
+    .overview {
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: #1e0335;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .overview:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .overview h2 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      color: white;
+    }
+    .overview p {
+      line-height: 1.8;
+      color: white;
+    }
+
+    /* Updates Section */
+    .updates {
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .update-card {
+      flex: 1;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .update-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .update-card h3 {
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+      color: #1e0335;
+    }
+    .update-card p {
+      margin-bottom: 0.5rem;
+      color: #555;
+    }
+
+    /* Getting Started Section */
+    .getting-started {
+      margin: 2rem auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .start-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .start-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .start-card h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #1e0335;
+    }
+    .start-card p {
+      margin-bottom: 1rem;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    /* Button Styles */
+    .start-btn {
+      padding: 0.8rem 2.5rem;
+      background: linear-gradient(90deg, #1e0335, #170028);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    }
+    .start-btn:hover {
+      background: linear-gradient(90deg, #170028, #12001f);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      background: linear-gradient(90deg, #1e0335, #170028);
+      color: white;
+      font-size: 0.9rem;
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-icons">
+      <a href="/dashboard" class="back-arrow">
+        <i class="fas fa-arrow-left"></i>
+      </a>
+    </div>
+    AI Video Generation Dashboard-Home 
+    <div class="nav-icons">
+      <a href="{{ url_for('home') }}" title="Home" class="home-icon"><i class="fas fa-home"></i></a>
+    </div>
+  </header>
+  <div class="container">
+    <!-- System Overview Section -->
+    <section class="overview">
+      <h2>About the System</h2>
+      <p>
+        Welcome to our AI-based video generation tool. Using advanced frame interpolation techniques, 
+        this system transforms WMS satellite imagery into smooth, high-quality videos, enabling users 
+        to visualize dynamic phenomena like cloud movements and weather patterns interactively on maps.
+      </p>
+    </section>
+
+    <!-- Recent Updates Section -->
+    <section class="updates">
+      <div class="update-card">
+        <h3>Latest Updates</h3>
+        <p>Version 2.1 Released: Added GPU acceleration support for faster video processing.</p>
+        <p>Interactive map features now support OGC-compliant layers for enhanced integration.</p>
+      </div>
+      <div class="update-card">
+        <h3>Upcoming Features</h3>
+        <p>- Support for 3D video overlays.</p>
+        <p>- AI-powered anomaly detection in satellite imagery.</p>
+      </div>
+    </section>
+
+    <!-- Centered Getting Started Section -->
+    <section class="getting-started">
+      <div class="start-card">
+        <h3>Getting Started</h3>
+        <p>1. Connect a WMS service using the integration settings.</p>
+        <p>2. Select your region and time intervals.</p>
+        <p>3. Click "Generate Video" to create your first project.</p>
+        <button class="start-btn">Get Started</button>
+      </div>
+    </section>
+  </div>
+  <footer>
+    &copy; 2025 AI Video Generation Platform. All rights reserved.
+  </footer>
+</body>
+</html>

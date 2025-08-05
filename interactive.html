@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Map with Location Search</title>
+    <!-- Leaflet -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+    <!-- Leaflet Geocoder -->
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css">
+    <style>
+        #map {
+            height: 100vh;
+        }
+        .controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 1000;
+            background-color: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+        .controls input {
+            padding: 5px;
+            font-size: 14px;
+            margin-right: 5px;
+        }
+        .controls button {
+            padding: 5px 10px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: white;
+        }
+        .controls button:hover {
+            background-color: #0056b3;
+        }
+        .controls .clear-btn {
+            margin-left: 10px;
+            background-color: #f44336;
+        }
+        .controls .clear-btn:hover {
+            background-color: #d32f2f;
+        }
+        .view-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        .view-buttons button {
+            flex: 1;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="controls">
+    <input type="text" id="placeInput" placeholder="Enter a location..." />
+    <button id="searchButton">Search</button>
+    <button class="clear-btn" id="clearButton">Clear</button>
+    <div class="view-buttons">
+        <button id="mapViewButton">Map View</button>
+        <button id="satelliteViewButton">Satellite View</button>
+    </div>
+</div>
+
+<div id="map"></div>
+
+<script>
+    // Initialize the map with default coordinates (for world view)
+    const map = L.map('map').setView([20, 0], 2); // Default world view
+
+    // Define the Map View (OpenStreetMap)
+    const normalTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Define the Satellite View (Esri World Imagery)
+    const satelliteTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: '© Esri, Maxar, Earthstar Geographics'
+    });
+
+    // Switch to Map View
+    document.getElementById('mapViewButton').addEventListener('click', function () {
+        map.removeLayer(satelliteTiles); // Remove Satellite View
+        map.addLayer(normalTiles); // Add Map View
+    });
+
+    // Switch to Satellite View
+    document.getElementById('satelliteViewButton').addEventListener('click', function () {
+        map.removeLayer(normalTiles); // Remove Map View
+        map.addLayer(satelliteTiles); // Add Satellite View
+    });
+
+    // Function to search for a place and zoom to it
+    function searchPlace(place) {
+        const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(place)}`; // Properly encode the place
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                if (data.length > 0) {
+                    const latlng = [data[0].lat, data[0].lon]; // Get latitude and longitude
+                    map.setView(latlng, 12); // Zoom to the location
+
+                    // Clear previous markers
+                    map.eachLayer((layer) => {
+                        if (layer instanceof L.Marker) {
+                            map.removeLayer(layer);
+                        }
+                    });
+
+                    // Add a new marker
+                    L.marker(latlng).addTo(map)
+                        .bindPopup(data[0].display_name) // Show location name in a popup
+                        .openPopup();
+                } else {
+                    alert('Location not found!');
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching location:', error);
+                alert('An error occurred. Please try again.');
+            });
+    }
+
+    // Handle search button click
+    document.getElementById('searchButton').addEventListener('click', function() {
+        const place = document.getElementById('placeInput').value;
+        if (place) {
+            searchPlace(place); // Call the search function
+        } else {
+            alert('Please enter a location!');
+        }
+    });
+
+    // Handle Enter key press to trigger search
+    document.getElementById('placeInput').addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+            const place = event.target.value;
+            if (place) {
+                searchPlace(place); // Call the search function
+            }
+        }
+    });
+
+    // Handle clear button click
+    document.getElementById('clearButton').addEventListener('click', function() {
+        document.getElementById('placeInput').value = ''; // Clear input field
+        map.setView([20, 0], 2); // Reset map to the default view
+
+        // Clear all markers from the map
+        map.eachLayer((layer) => {
+            if (layer instanceof L.Marker) {
+                map.removeLayer(layer);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

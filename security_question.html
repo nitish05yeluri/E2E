@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Security Question</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> <!-- Font Awesome -->
+    <style>
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url('/static/back.jpg') no-repeat center center fixed; /* Corrected path */
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 600px; /* Increased container width */
+            width: 100%;
+            padding: 3rem; /* Increased padding for larger container */
+            background-color: white;
+            color: #1e0335;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-size: 1rem; /* Increased font size */
+            position: relative;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 2rem; /* Increased margin for better spacing */
+            color: #140394;
+            font-size: 2rem; /* Increased heading font size */
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        form label {
+            margin-bottom: 1rem; /* Increased space for better visual balance */
+            color: #140394;
+            font-weight: bold;
+            font-size: 1rem; /* Increased font size */
+        }
+
+        form input {
+            padding: 1rem; /* Increased padding for larger textboxes */
+            margin-bottom: 1.5rem; /* Increased margin for more space between fields */
+            border: 1px solid #1e0335;
+            border-radius: 5px;
+            font-size: 1rem; /* Increased font size for inputs */
+        }
+
+        form input:focus {
+            border-color: #1529e4;
+            box-shadow: 0 0 5px rgba(0, 170, 255, 0.5);
+        }
+
+        form button {
+            padding: 1rem; /* Increased padding for the button */
+            background-color: #140394;
+            color: white;
+            border: 1px solid #140394;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1rem; /* Increased button font size */
+        }
+
+        form button:hover {
+            background-color: #1529e4;
+            border-color: #1529e4;
+        }
+
+        .alert-warning {
+            color: #f70606;
+            border: none;
+            border-radius: 5px;
+            padding: 1rem 1.25rem;
+            text-align: center;
+            margin-top: 1.5rem; /* Increased margin for better spacing */
+        }
+
+        .top-right {
+            text-align: right;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .top-right a {
+            text-decoration: none;
+            color: #140394;
+            font-size: 28px; /* Increased icon size */
+        }
+
+        .top-right a:hover {
+            color: #1529e4;
+        }
+
+        .form-footer {
+            text-align: center;
+            color: #140394;
+            margin-top: 2rem; /* Increased margin for better spacing */
+        }
+
+        .form-footer a {
+            color: #140394;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+            color: #4e27e9;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 2rem; /* Slightly reduced padding for mobile */
+            }
+
+            h2 {
+                font-size: 1.5rem; /* Slightly reduced heading font size for mobile */
+            }
+
+            form input {
+                font-size: 1rem; /* Ensuring textboxes are still readable on mobile */
+            }
+
+            form button {
+                font-size: 1rem; /* Ensuring buttons are not too small on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="top-right">
+        <a href="{{ url_for('index') }}" title="Home"><i class="fas fa-home"></i></a> <!-- Home icon -->
+    </div>
+    <h2 class="text-center">Security Question</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('security_question', user_id=user_id) }}" method="POST">
+        <div class="form-group">
+            <label for="security_answer">{{ security_question }}</label>
+            <input type="text" class="form-control" id="security_answer" name="security_answer" required>
+        </div>
+        <button type="submit">Submit Answer</button>
+    </form>
+
+    <div class="form-footer mt-4">
+        <p><a href="/login">Back to Login</a></p>
+    </div>
+</div>
+
+</body>
+</html>

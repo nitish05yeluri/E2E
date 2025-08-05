@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Edit Name</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      margin-top: 60px;
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .btn-primary {
+      background-color: #1e0335;
+      border-color: #1e0335;
+    }
+
+    .btn-primary:hover {
+      background-color: #150129;
+      border-color: #150129;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-container">
+      <h2>Edit Your Name</h2>
+      <form action="/update_profile" method="POST" id="editNameForm">
+        <div class="form-group">
+          <label for="nameInput">Name</label>
+          <input type="text" class="form-control" id="nameInput" name="name" value="{{ user[1] }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Save changes</button>
+        <a href="/dashboard" class="btn btn-secondary">Cancel</a>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

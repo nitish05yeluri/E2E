@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Features</title>
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: linear-gradient(to right, #f4f4f9, #e9effc);
+      color: white;
+      line-height: 1.6;
+    }
+    a {
+      text-decoration: none;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #1e0335, #170028);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+      position: relative;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Back Arrow */
+    .back-arrow {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Home Icon */
+    .home-icon {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .container {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 2rem;
+      color: white;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    /* Section Styling */
+    section {
+      margin-bottom: 2rem;
+      background: #1e0335;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Features Section */
+    .features {
+      text-align: center;
+    }
+    .feature-card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .feature-card {
+      flex: 1 1 calc(33.333% - 1rem);
+      max-width: 300px;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .feature-card h4 {
+      font-size: 1.5rem;
+      color: #1e0335;
+      margin-bottom: 1rem;
+    }
+    .feature-card p {
+      line-height: 1.8;
+      color: #1e0335;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      background: linear-gradient(90deg, #1e0335, #170028);
+      color: white;
+      font-size: 0.9rem;
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+  <!-- Link to Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <header>
+    AI Video Generation Dashboard - Features
+    <a href="/dashboard" class="back-arrow">
+      <i class="fas fa-arrow-left"></i>
+    </a>
+    <a href="/home" class="home-icon">
+      <i class="fas fa-home"></i>
+    </a>
+  </header>
+  <div class="container">
+    <!-- Features Section -->
+    <section class="features">
+      <h2 class="section-title">Key Features</h2>
+      <div class="feature-card-container">
+        <div class="feature-card">
+          <h4>Seamless Frame Interpolation</h4>
+          <p>
+            Our advanced AI algorithms create smooth transitions between frames, producing high-quality videos even with sparse satellite imagery.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h4>Interactive Map Integration</h4>
+          <p>
+            The generated videos are overlaid on a web-based interactive map using OpenLayers, making it easier to explore and analyze the visualized data.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h4>GPU Acceleration</h4>
+          <p>
+            Take advantage of on-device GPUs or NPUs for faster video generation and enhanced performance.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h4>OGC Compatibility</h4>
+          <p>
+            Fully supports OGC-compliant WMS services, ensuring seamless integration with existing geospatial workflows.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h4>Dynamic Overlays</h4>
+          <p>
+            Add additional layers, such as weather patterns, roads, or population density, on top of the generated video for deeper insights.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h4>Anomaly Detection</h4>
+          <p>
+            Automatically detect unusual patterns or anomalies in satellite imagery, such as extreme weather conditions or sudden changes.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>
+    &copy; 2025 AI Video Generation Platform. All rights reserved.
+  </footer>
+</body>
+</html>
